@@ -7,7 +7,8 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { navItems } from "../data/navigation";
-import yousefImage from "../assets/yousef.jpeg";
+import yousefImage from "../assets/yousef.webp";
+import yousefAvatar from "../assets/yousef-avatar.webp";
 
 const Navbar: React.FC = () => {
   const buttonRef = useRef<HTMLAnchorElement>(null);
@@ -65,7 +66,7 @@ const Navbar: React.FC = () => {
     }
   };
 
-  const cursorTrail = Array.from({ length: 5 }, (_, i) => (
+  const cursorTrail = Array.from({ length: 3 }, (_, i) => (
     <motion.div
       key={i}
       className="absolute w-2 h-2 bg-green-500/30 rounded-full pointer-events-none"
@@ -89,7 +90,7 @@ const Navbar: React.FC = () => {
   return (
     <>
       {/* Floating cursor trail */}
-      <div className="fixed inset-0 pointer-events-none z-50">
+      <div className="fixed inset-0 pointer-events-none z-50" aria-hidden="true">
         {cursorTrail}
       </div>
 
@@ -105,10 +106,12 @@ const Navbar: React.FC = () => {
           >
             {/* Close Button */}
             <button
+              type="button"
+              aria-label="Close profile photo"
               className="absolute top-4 right-4 text-white hover:text-green-500 transition-colors z-[101]"
               onClick={() => setIsImageOpen(false)}
             >
-              <X size={32} />
+              <X size={32} aria-hidden="true" />
             </button>
 
             {/* Fullscreen Image */}
@@ -142,17 +145,21 @@ const Navbar: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               {/* Profile Image - Simple, No Animation, Clickable for Fullscreen */}
-              <div
+              <button
+                type="button"
+                aria-label="View profile photo"
                 onClick={() => setIsImageOpen(true)}
                 className="h-10 w-10 sm:h-12 sm:w-12 rounded-full border-2 border-neutral-800 overflow-hidden cursor-pointer transition-opacity hover:opacity-80"
               >
                 <img
-                  src={yousefImage}
+                  src={yousefAvatar}
                   alt="Yousef Saad"
+                  width={160}
+                  height={160}
                   className="w-full h-full object-cover"
                   style={{ objectPosition: "center 25%" }}
                 />
-              </div>
+              </button>
 
               {/* Name */}
               <motion.span
@@ -221,6 +228,7 @@ const Navbar: React.FC = () => {
                         >
                           <Icon
                             size={14}
+                            aria-hidden="true"
                             className="stroke-[1.5px] transition-transform duration-500 group-hover:scale-110 sm:w-4 sm:h-4"
                           />
                         </motion.div>
@@ -239,8 +247,12 @@ const Navbar: React.FC = () => {
               {/* Get in Touch Button */}
               <motion.a
                 ref={buttonRef}
+                href="#solopreneur"
                 className="rounded-full border border-neutral-800 bg-neutral-950 px-2.5 sm:px-3 py-1 sm:py-1.5 text-xs transition-all duration-300 hover:bg-neutral-900 hover:shadow-lg hover:shadow-neutral-900/50 cursor-pointer magnetic-btn relative overflow-hidden"
-                onClick={() => scrollToSection("#solopreneur")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("#solopreneur");
+                }}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
                 initial={{ opacity: 0, scale: 0.8 }}

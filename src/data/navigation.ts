@@ -1,11 +1,15 @@
 import { BookOpen, Linkedin, Twitter, Github, FileText } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export interface NavItem {
   name: string;
   href: string;
   external: boolean;
-  icon: any;
+  icon: LucideIcon;
 }
+
+export const cvUrl =
+  "https://drive.google.com/file/d/1OZ6FBnurCIr81Jdw9QVDU2XkJsQpq79g/view?usp=sharing";
 
 export const navItems: NavItem[] = [
   {
@@ -35,7 +39,7 @@ export const navItems: NavItem[] = [
   },
   {
     name: "CV",
-    href: "https://drive.google.com/file/d/1JLV5fQ8wi-mbpVT-r6m523eTmaQKvPCL/view?usp=sharing", // Replace with your actual Google Drive link
+    href: cvUrl,
     external: true,
     icon: FileText,
   },

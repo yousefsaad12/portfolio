@@ -1,7 +1,9 @@
-import fantasyedgeImg from "../assets/fantsyai.jpeg";
-import ecommercImg from "../assets/ecommerc.jpeg";
-import finflexImg from "../assets/finflex.jpeg";
-import medicalrecordsImg from "../assets/medical.png";
+import fantasyedgeImg from "../assets/fantsyai.webp";
+import ecommercImg from "../assets/ecommerc.webp";
+import finflexImg from "../assets/finflex.webp";
+import medicalrecordsImg from "../assets/medical.webp";
+import warlandImg from "../assets/warland.webp";
+import lnqoImg from "../assets/lnqo.webp";
 
 export interface Project {
   title: string;
@@ -12,6 +14,38 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+
+  {
+  title: "WarLand",
+  description:
+    "A server-authoritative real-time multiplayer lane-battle game built with NestJS, TypeScript, Socket.IO, Redis, and PostgreSQL. Implemented rating-based matchmaking using Redis sorted sets and atomic Lua scripts, JWT-authenticated gameplay gateways, and a deterministic game engine with server-side validation. Sustained 10 ticks/sec with 9 ms p50 and 17 ms p95 tick drift at 250 simulated bots. Load-tested up to 1,000 bots, achieving 797 matches/min with 72K deployments and 0% errors, while identifying the single-event-loop timer bottleneck. Includes automated testing and GitHub Actions CI/CD deployment to Azure App Service.",
+  tags: [
+    "NestJS",
+    "TypeScript",
+    "Socket.IO",
+    "Redis",
+    "PostgreSQL",
+    "Prisma",
+    "React",
+  ],
+  image: warlandImg,
+  href: "https://github.com/yousefsaad12/WarLand",
+},
+  {
+  title: "lnqo",
+  description:
+    "A developer-first URL shortening and click analytics platform built with Express.js, MongoDB, Redis, BullMQ, and Next.js. Developed a Redis-backed URL redirection service with MongoDB fallback, sustaining 2,770 req/s with 0% errors across 166K requests at 500 concurrent connections. Implemented asynchronous click analytics processing, multi-tenant ownership-based access control, Google OAuth 2.0, HTTP-only JWT cookies, and SHA-256 hashed API keys. Includes a Next.js analytics dashboard with KPI overviews, click timelines, link comparisons, and API key management. Designed with Free and Pro subscription quotas.",
+  tags: [
+    "Node.js",
+    "Express.js",
+    "Next.js",
+    "MongoDB",
+    "Redis",
+    "BullMQ",
+  ],
+  image: lnqoImg,
+  href: "https://lnqo.vercel.app",
+},
   {
     title: "FantasyEdge AI",
     description:

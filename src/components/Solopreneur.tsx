@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { Twitter, Linkedin, Mail, FileText } from "lucide-react";
+import { cvUrl } from "../data/navigation";
 
 const Solopreneur: React.FC = () => {
   const [time, setTime] = useState("");
@@ -36,7 +37,7 @@ const Solopreneur: React.FC = () => {
             className="flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs transition-colors hover:bg-neutral-900"
           >
             <span className="h-4 w-4 flex items-center justify-center">
-              <Twitter className="h-4 w-4" />
+              <Twitter aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>X</span>
           </a>
@@ -48,7 +49,7 @@ const Solopreneur: React.FC = () => {
             className="flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs transition-colors hover:bg-neutral-900"
           >
             <span className="h-4 w-4 flex items-center justify-center">
-              <Linkedin className="h-4 w-4" />
+              <Linkedin aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>LinkedIn</span>
           </a>
@@ -56,11 +57,11 @@ const Solopreneur: React.FC = () => {
           <a
             target="_blank"
             rel="noopener noreferrer"
-            href="https://drive.google.com/file/d/1JLV5fQ8wi-mbpVT-r6m523eTmaQKvPCL/view?usp=sharing"
+            href={cvUrl}
             className="flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs transition-colors hover:bg-neutral-900"
           >
             <span className="h-4 w-4 flex items-center justify-center">
-              <FileText className="h-4 w-4" />
+              <FileText aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>CV</span>
           </a>
@@ -72,7 +73,7 @@ const Solopreneur: React.FC = () => {
             className="flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-950 px-3 py-1.5 text-xs transition-colors hover:bg-neutral-900"
           >
             <span className="h-4 w-4 flex items-center justify-center">
-              <Mail className="h-4 w-4" />
+              <Mail aria-hidden="true" className="h-4 w-4" />
             </span>
             <span>Get in Touch</span>
           </a>

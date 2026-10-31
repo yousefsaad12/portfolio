@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FileText } from "lucide-react";
+import { cvUrl } from "../data/navigation";
 
 const Hero: React.FC = () => {
   const { scrollY } = useScroll();
@@ -29,7 +30,7 @@ const Hero: React.FC = () => {
   };
 
   const particleCount =
-    typeof window !== "undefined" && window.innerWidth < 640 ? 10 : 20;
+    typeof window !== "undefined" && window.innerWidth < 640 ? 6 : 12;
 
   const floatingParticles = Array.from({ length: particleCount }, (_, i) => (
     <motion.div
@@ -58,7 +59,7 @@ const Hero: React.FC = () => {
       style={{ y, opacity }}
     >
       {/* Floating particles */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {floatingParticles}
       </div>
 
@@ -77,7 +78,7 @@ const Hero: React.FC = () => {
                   className="font-medium text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+                  transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
                 >
                   Yousef Saad
                 </motion.h1>
@@ -86,7 +87,7 @@ const Hero: React.FC = () => {
                   className="text-sm sm:text-lg md:text-xl text-green-500"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
+                  transition={{ duration: 0.4, delay: 0 }}
                 >
                   Software Engineer & Backend Engineer
                 </motion.p>
@@ -94,7 +95,7 @@ const Hero: React.FC = () => {
             </motion.div>
 
             {/* "Precision & intent" */}
-            <motion.h4
+            <motion.h2
               className="font-medium text-center md:text-left leading-snug"
               style={{
                 fontSize: "clamp(1rem, 3.5vw, 2rem)", // Reduced from 1.2rem/4vw/2.5rem
@@ -105,7 +106,7 @@ const Hero: React.FC = () => {
               }}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+              transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
             >
               <span className="block md:inline lg:inline">
                 Building digital solutions
@@ -118,7 +119,7 @@ const Hero: React.FC = () => {
                   className="text-neutral-400 relative inline-block"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.8 }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
                   whileHover={{
                     scale: 1.1,
                     color: "#22c55e",
@@ -146,7 +147,7 @@ const Hero: React.FC = () => {
                   }}
                   initial={{ opacity: 0, rotateY: -90, scale: 0.5 }}
                   animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                  transition={{ duration: 1.2, delay: 1, ease: "easeOut" }}
+                  transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
                   whileHover={{
                     scale: 1.05,
                     rotateY: 5,
@@ -162,19 +163,17 @@ const Hero: React.FC = () => {
                   />
                 </motion.span>
               </span>
-            </motion.h4>
+            </motion.h2>
 
             <div className="space-y-3 sm:space-y-4">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 1.2 }}
               >
                 <motion.p
                   className="text-xs sm:text-sm text-neutral-400 max-w-2xl text-center md:text-left leading-relaxed"
-                  initial={{ opacity: 0 }}
+                  initial={false}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 1, delay: 1.4 }}
                   whileHover={{
                     color: "#a3a3a3",
                     scale: 1.02,
@@ -194,7 +193,7 @@ const Hero: React.FC = () => {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 1.6 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
               >
                 <motion.div
                   className="flex flex-row items-center justify-center md:justify-start gap-3 text-xs sm:text-sm text-neutral-400"
@@ -224,7 +223,7 @@ const Hero: React.FC = () => {
 
                   <motion.a
                     ref={buttonRef}
-                    href="https://drive.google.com/file/d/1JLV5fQ8wi-mbpVT-r6m523eTmaQKvPCL/view?usp=sharing"
+                    href={cvUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="rounded-full border border-neutral-800 bg-neutral-950 px-4 sm:px-5 py-1 sm:py-1.5 text-xs transition-all duration-300 hover:bg-neutral-900 hover:shadow-lg hover:shadow-neutral-900/50 cursor-pointer magnetic-btn relative overflow-hidden flex items-center gap-1.5"
@@ -245,7 +244,7 @@ const Hero: React.FC = () => {
                       whileHover={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.2 }}
                     />
-                    <FileText size={14} className="relative z-10" />
+                    <FileText size={14} aria-hidden="true" className="relative z-10" />
                     <span className="relative z-10">CV</span>
                   </motion.a>
                 </motion.div>

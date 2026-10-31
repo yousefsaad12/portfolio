@@ -49,7 +49,9 @@ const Projects: React.FC = () => {
                 <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
                   <motion.img 
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} project preview`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-32 w-full object-cover"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
@@ -79,14 +81,15 @@ const Projects: React.FC = () => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                               >
-                                <a target="_blank" href={project.href}>
-                                  <motion.div
-                                    whileHover={{ rotate: 45 }}
-                                    transition={{ duration: 0.2 }}
-                                  >
-                                    <ArrowUpRight className="h-3.5 w-3.5 text-neutral-600 transition-colors group-hover/link:text-purple-500" />
-                                  </motion.div>
-                                </a>
+                                <motion.div
+                                  whileHover={{ rotate: 45 }}
+                                  transition={{ duration: 0.2 }}
+                                >
+                                  <ArrowUpRight
+                                    aria-hidden="true"
+                                    className="h-3.5 w-3.5 text-neutral-600 transition-colors group-hover/link:text-purple-500"
+                                  />
+                                </motion.div>
                               </motion.div>
                             )}
                     

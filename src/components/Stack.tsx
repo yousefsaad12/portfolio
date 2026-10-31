@@ -134,7 +134,7 @@ const Stack: React.FC = () => {
               transition={{ duration: 0.4 }}
               style={{ color: tech.color }}
             >
-              <tech.icon size={20} />
+              <tech.icon size={20} aria-hidden="true" />
             </motion.div>
             
             {/* Icon glow effect */}

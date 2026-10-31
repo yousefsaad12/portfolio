@@ -126,12 +126,20 @@ const Employment: React.FC = () => {
                                 whileHover={{ scale: 1.1 }}
                                 whileTap={{ scale: 0.9 }}
                               >
-                                <a target="_blank" href={job.link}>
+                                <a
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  href={job.link}
+                                  aria-label={`Visit ${job.title} (opens in a new tab)`}
+                                >
                                   <motion.div
                                     whileHover={{ rotate: 45 }}
                                     transition={{ duration: 0.2 }}
                                   >
-                                    <ArrowUpRight className="h-3.5 w-3.5 text-neutral-600 transition-colors group-hover/link:text-purple-500" />
+                                    <ArrowUpRight
+                                      aria-hidden="true"
+                                      className="h-3.5 w-3.5 text-neutral-600 transition-colors group-hover/link:text-purple-500"
+                                    />
                                   </motion.div>
                                 </a>
                               </motion.div>
