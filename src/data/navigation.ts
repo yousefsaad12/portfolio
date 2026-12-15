@@ -9,7 +9,7 @@ export interface NavItem {
 }
 
 export const cvUrl =
-  "https://drive.google.com/file/d/1d7CBqHn9ZJDEHgdEPe6f44U9pWMBtVyN/view?usp=drive_link";
+  "https://drive.google.com/file/d/1y528L0XvtdCWOajAyK9Iuk6_9QzRjJaa/view?usp=sharing";
 
 export const navItems: NavItem[] = [
   {
